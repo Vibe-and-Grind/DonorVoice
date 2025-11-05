@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DonorVoice • AI Education & Workflow Enablement</title>
+  <meta name="description" content="Six‑week AI education & workflow enablement program for DonorVoice by Funnel + Ladder." />
+  <style>
+    :root{
+      --navy:#0B2239;      /* DonorVoice primary */
+      --ink:#0D1B2A;       /* deep text */
+      --coral:#FF6B4A;     /* accent */
+      --paper:#F7F7F4;     /* ivory */
+      --sky:#eaf0f6;       /* light bg */
+      --slate:#465d72;     /* muted text */
+      --line:#e6e9ef;      /* hairline */
+      --mint:#2c98f0;      /* secondary accent */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--ink); background:var(--sky)}
+
+    /* Header */
+    .header{position:sticky; top:0; z-index:50; background:rgba(11,34,57,.96); color:white; border-bottom:1px solid rgba(255,255,255,.08); backdrop-filter:saturate(1.2) blur(6px)}
+    .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+    .nav{display:flex; align-items:center; justify-content:space-between; min-height:64px}
+    .brandpair{display:flex; align-items:center; gap:10px}
+    /* Match brand marks — DV was previously larger; now equalized */
+    img.brandmark, img.dvmark{height:18px; max-width:160px; width:auto; display:block; object-fit:contain}
+    .brandpair .x{opacity:.7; font-weight:800; font-size:18px; line-height:1}
+    @media (max-width: 600px){ img.brandmark, img.dvmark{height:16px; max-width:140px} .brandpair .x{font-size:16px} }
+
+    /* Hero */
+    .hero{background:radial-gradient(1200px 600px at 70% -10%, rgba(255,107,74,.18), rgba(255,107,74,0)), var(--navy); color:white; position:relative; overflow:hidden;}
+    .hero .wrap{display:grid; grid-template-columns: 1fr; gap:36px; padding:64px 20px}
+    .kicker{font-size:12px; letter-spacing:.6px; opacity:.85}
+    /* +50% larger heading via clamp for responsiveness */
+    .hero h2{margin:.4rem 0 1rem; font-size:clamp(32px, 5vw + 8px, 54px); line-height:1.12; text-shadow:0 1px 2px rgba(0,0,0,.5)}
+    .sub{color:#cfe1f2; max-width:64ch; margin:16px 0 32px; text-shadow:0 1px 2px rgba(0,0,0,.4)}
+    .cta{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; justify-content:center; padding:12px 16px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px}
+    .btn.primary{background:var(--coral); color:white}
+    .btn.secondary{background:#102a45; color:white; border:1px solid rgba(255,255,255,.15)}
+
+    /* Readability glass behind hero text (addresses overlap readability) */
+    .glass{background:rgba(15,26,44,.28); border:1px solid rgba(255,255,255,.14); border-radius:16px; backdrop-filter: blur(8px) saturate(1.1); box-shadow:0 8px 22px rgba(0,0,0,.22)}
+
+    /* DV logo in hero with doubled spacing beneath */
+    .dv-hero{height:56px; max-width:360px; width:auto; display:block; margin:0 0 22px 0}
+    @media (max-width: 600px){ .dv-hero{height:40px; max-width:260px} }
+
+    .micro{font-size:18px; letter-spacing:.5px; opacity:.95; margin-bottom:8px; color:#dbe7f3}
+
+    /* Hero overlays for readability */
+    .hero::before{content:""; position:absolute; left:0; top:0; bottom:0; width:62%; background:linear-gradient(90deg, rgba(0,0,0,.32), rgba(0,0,0,.18) 40%, rgba(0,0,0,0) 80%); pointer-events:none}
+
+    /* Hero art (background) — removed duplicate definition */
+    .hero::after{content:""; position:absolute; right:-12%; top:50%; transform:translateY(-50%); width:min(48vw,560px); height:min(70vh,680px); background-image:url('https://storage.googleapis.com/msgsndr/S2hoFflz9a36a3ZOpRRA/media/690a6a5b4701356e027fb133.png'); background-repeat:no-repeat; background-size:contain; opacity:.9; filter:drop-shadow(0 16px 48px rgba(0,0,0,.30)); pointer-events:none}
+    @media (max-width: 900px){ .hero::after{opacity:.35; right:-18%; width:56vw} }
+    @media (max-width: 600px){ .hero::after{display:none} }
+    .hero .content{max-width:680px}
+
+    /* Graph card */
+    .card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px}
+    .graph{display:none}
+    .graph .row{display:grid; grid-template-columns: 200px 1fr 60px; align-items:center; gap:12px; margin:10px 0}
+    .meter{height:10px; width:100%; background:#eef2f6; border-radius:999px; overflow:hidden}
+    .bar{height:100%; background:var(--coral); width:0}
+    .bar.alt{background:var(--navy)}
+    .bar.blue{background:var(--mint)}
+    .pct{font-size:12px; color:var(--slate); text-align:right}
+
+    /* Sections */
+    section{padding:56px 0}
+    h3{margin:0 0 8px; font-size:22px}
+    p{margin:8px 0; color:#243447}
+    .grid{display:grid; gap:16px}
+    .cols-2{grid-template-columns:1fr 1fr}
+    .cols-3{grid-template-columns:repeat(3,1fr)}
+
+    /* Principle cards */
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; background:#fafbfc; border:1px solid var(--line); font-weight:700; font-size:12px; color:var(--ink)}
+    .principles .card{height:100%}
+
+    /* Structure */
+    .structure .card ul{margin:8px 0 0 18px}
+
+    /* Themes */
+    .theme{border-left:4px solid var(--coral); padding-left:12px}
+
+    /* Investment */
+    .price{font-size:28px; font-weight:800; color:var(--navy)}
+    .muted{color:var(--slate)}
+
+    /* Footer */
+    footer{background:#0B2239; color:#cfe1f2; padding:28px 0; margin-top:40px}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero .wrap{grid-template-columns:1fr}
+      .cols-2,.cols-3{grid-template-columns:1fr}
+    }
+    .mega{font-size:28px; line-height:1.2; margin:0 0 12px}
+    .gptiles{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .gptile{background:var(--grad); color:white; padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,.12); box-shadow:0 8px 20px rgba(0,0,0,.15)}
+    .gptile h4{margin:6px 0 6px; font-size:16px}
+    .gptile p{margin:0; color:#f0f6ff; font-size:13px}
+    .gptile .icon{width:28px; height:28px; display:grid; place-items:center; margin-bottom:6px}
+
+    /* Accessibility helpers */
+    a:focus-visible{outline:3px solid #94c6ff; outline-offset:2px}
+    @media (prefers-reduced-motion: reduce){
+      .hero::after{filter:none}
+      .glass{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <div class="brandpair">
+        <img class="brandmark" src="https://web-production-7dff.up.railway.app/static/logo-white.png" alt="Funnel + Ladder"/>
+        <span class="x">×</span>
+        <img class="dvmark" src="https://storage.googleapis.com/msgsndr/S2hoFflz9a36a3ZOpRRA/media/690a673ace68a1c70e5511f6.png" alt="DonorVoice"/>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <!-- Readability glass wrapper added here -->
+      <div class="content glass" style="padding:20px">
+        <div class="micro">Training Offering to:</div>
+        <img class="dv-hero" src="https://storage.googleapis.com/msgsndr/S2hoFflz9a36a3ZOpRRA/media/690a673ace68a1c70e5511f6.png" alt="DonorVoice" />
+        <h2>AI Fluency & Workflow Enablement Program</h2>
+        <p class="sub">This six‑week program equips the DonorVoice team with a shared AI fluency while producing <strong>meaningful, personalized AI‑enabled tools</strong>. Each session blends education with live implementation, using your tech stack and real challenges to build automations that save time, improve quality, and scale consistency.</p>
+        <div class="kicker" style="font-size:14px; color:#b9ccdf; margin:4px 0 12px">Prepared by Ryan Sawatzky · November 4, 2025</div>
+        <div class="cta">
+          <a class="btn primary" href="https://calendar.app.google/J5h5crr2jTX3qjc29">Schedule Kickoff</a>
+          <a class="btn secondary" href="#themes">View Sample Syllabus</a>
+        </div>
+      </div>
+      <div class="card graph" aria-label="Expected impact visuals">
+        <h3 style="margin-top:0">Expected Impact</h3>
+        <div class="row"><div class="label">Time Saved (target)</div><div class="meter"><div class="bar" style="width:70%"></div></div><div class="pct">70%</div></div>
+        <div class="row"><div class="label">Quality Lift (first‑pass approvals)</div><div class="meter"><div class="bar alt" style="width:55%"></div></div><div class="pct">55%</div></div>
+        <div class="row"><div class="label">Team Adoption by Week 4</div><div class="meter"><div class="bar blue" style="width:80%"></div></div><div class="pct">80%</div></div>
+        <p class="muted" style="margin-top:10px">Illustrative targets. Final KPIs will be co‑defined with your team in Week 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles">
+    <div class="wrap">
+      <h3 class="mega" style="font-weight:800; font-size:32px">Guiding Principles</h3>
+      <div class="grid cols-2" style="align-items:start">
+        <!-- Left: Gradient tiles -->
+        <div>
+          <div class="gptiles">
+            <div class="gptile" style="--grad:linear-gradient(135deg,#2d62f0 0%, #b44b97 55%, #ff6a88 100%)">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></g></svg>
+              </div>
+              <h4>Co‑Design, Not Pre‑Bake</h4>
+              <p>Curriculum evolves from real projects and feedback.</p>
+            </div>
+            <div class="gptile" style="--grad:linear-gradient(135deg,#0ea5e9 0%, #2563eb 50%, #7c3aed 100%)">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7,9 12,5 17,9 17,15 12,19 7,15"/></g></svg>
+              </div>
+              <h4>Practical Over Theoretical</h4>
+              <p>Every session yields a working tool or deployable workflow.</p>
+            </div>
+            <div class="gptile" style="--grad:linear-gradient(135deg,#22c1c3 0%, #0ea5e9 40%, #2563eb 100%)">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="4" rx="2"/><rect x="6" y="12" width="12" height="4" rx="2"/><rect x="8" y="18" width="8" height="3" rx="1.5"/></g></svg>
+              </div>
+              <h4>Aligned to Tech Stack</h4>
+              <p>We build within DonorVoice systems and data flows.</p>
+            </div>
+            <div class="gptile" style="--grad:linear-gradient(135deg,#10b981 0%, #22c55e 50%, #84cc16 100%)">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></g></svg>
+              </div>
+              <h4>Built for Adoption</h4>
+              <p>Meet people where they are; grow capability with wins.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Right: Each Lesson We Will Cover -->
+        <div>
+          <h3>Each Lesson We Will Cover</h3>
+          <p class="muted">Clear, repeatable rhythm for fast adoption and visible wins.</p>
+          <div class="card">
+            <ul style="margin:8px 0 0 18px;">
+              <li><strong>Concept in 10:</strong> a focused refresher on the week’s idea (why it matters for DonorVoice).</li>
+              <li><strong>Live Build:</strong> we implement the concept inside your stack.</li>
+              <li><strong>Guided Lab:</strong> hands‑on work with coaching and quality checks.</li>
+              <li><strong>Show & Debrief:</strong> rapid shares; capture what good looks like.</li>
+              <li><strong>Implementation Challenge:</strong> a practical assignment + short walkthrough video.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes">
+    <div class="wrap">
+      <h3>Example Weekly Themes (Flexible Framework)</h3>
+      <div class="grid cols-2" style="margin-top:12px">
+        <div class="card theme">
+          <h4 style="margin:0">Week 1 — Foundations & Safe AI Use</h4>
+          <ul>
+            <li>Establish shared AI language, key terminology, and guidelines</li>
+            <li>Agentic Workplace Fundamentals</li>
+          </ul>
+        </div>
+        <div class="card theme">
+          <h4 style="margin:0">Week 2 — From Prompts to Playbooks</h4>
+          <ul>
+            <li>Build an ExpertGPT reflecting a client’s behavioral voice and copy standards</li>
+            <li><em>Outcome:</em> Learn the fundamentals of building custom AI assistants</li>
+          </ul>
+        </div>
+        <div class="card theme">
+          <h4 style="margin:0">Week 3 — Automating Routine Workflows</h4>
+          <ul>
+            <li>Map recurring bottlenecks (e.g., mail plan, ad approvals)</li>
+            <li>Showcase examples of what’s possible</li>
+            <li><em>Outcome:</em> Design and build a workflow</li>
+          </ul>
+        </div>
+        <div class="card theme">
+          <h4 style="margin:0">Week 4 — Data to Insight</h4>
+          <ul>
+            <li>Turn data into dashboards, storyboards, and actionable summaries</li>
+            <li>Use AI to build engaging presentations from raw inputs</li>
+            <li><em>Outcome:</em> Prototype an insights presentation for client or internal team</li>
+          </ul>
+        </div>
+        <div class="card theme">
+          <h4 style="margin:0">Week 5 — Workflow Integrations</h4>
+          <ul>
+            <li>Empower AI assistants with tools and SOPs</li>
+            <li>Collaborate with AI using human‑in‑the‑loop workflows</li>
+            <li><em>Outcome:</em> A repeatable, integrated process</li>
+          </ul>
+        </div>
+        <div class="card theme">
+          <h4 style="margin:0">Week 6 — Demo Day + Roadmap</h4>
+          <ul>
+            <li>Showcase team or individual builds, lessons, and wins</li>
+            <li><em>Outcome:</em> Real tools that move the needle for DonorVoice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="investment" style="background:#ffffff">
+    <div class="wrap">
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Investment</h3>
+          <div class="price">$4,800 flat</div>
+          <p class="muted">Approximately 20 participants</p>
+          <ul>
+            <li>Six live sessions (60–90 minutes)</li>
+            <li>Five office hours</li>
+            <li>Recordings and short walkthroughs</li>
+            <li>1:1 consultations</li>
+          </ul>
+          <div class="cta">
+            <a class="btn secondary" href="mailto:Ryan@FunnelandLadder.com">Reply with Questions</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Next Steps</h3>
+          <p class="muted">Book a 20‑minute kickoff to confirm participants, finalize priorities, and align your stack for Week 1.</p>
+          <ol>
+            <li>Confirm interest and scheduling window.</li>
+            <li>Kickoff workshop to align tech stack and key workflows.</li>
+            <li>Begin Week 1 within two weeks of confirmation.</li>
+          </ol>
+          <div class="cta">
+            <a class="btn primary" href="https://calendar.app.google/J5h5crr2jTX3qjc29">Schedule Kickoff</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <img class="brandmark" src="https://web-production-7dff.up.railway.app/static/logo-white.png" alt="Funnel + Ladder"/>
+        <span>© 2025 </span>
+      </div>
+      <div>This page was produced for the exclusive benefit of DonorVoice.</div>
+    </div>
+  </footer>
+</body>
+</html>
